@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17243b">
+<title>English Linguistics Quiz</title>
+<style>
+:root{--navy:#17243b;--gold:#d4ad36;--ink:#17243b;--muted:#68758a;--line:#e3e8ef;--bg:#f3f5f8;--green:#16834a;--red:#c53b42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px 18px 26px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:850px;margin:auto}header .eyebrow{color:#e4c45b;font-size:12px;letter-spacing:1px;font-weight:700}h1{margin:6px 0;font-size:26px}header p{margin:0;color:#d1d9e5;font-size:14px}
+main{max-width:850px;margin:20px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 6px 22px #1829430a;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f5f7fa;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
+label{font-size:13px;font-weight:700;display:block;margin:13px 0 6px}select,input{width:100%;padding:12px;border:1px solid #d6dce5;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+button{font:inherit;border:0;border-radius:11px;padding:12px 17px;cursor:pointer;font-weight:700}.primary{background:var(--navy);color:white}.secondary{background:#eef1f6;color:var(--navy)}.gold{background:var(--gold);color:#17243b}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.full{width:100%}
+.progress{height:8px;background:#e9edf2;border-radius:99px;overflow:hidden;margin:10px 0 16px}.bar{height:100%;background:var(--gold);width:0;transition:width .2s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:10px}.question{font-size:21px;font-weight:750;line-height:1.5;direction:ltr;text-align:left;margin:18px 0}
+.opt{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;direction:ltr;background:#fff;border:1.5px solid var(--line);margin:9px 0;padding:13px;border-radius:12px;color:var(--ink);font-weight:500}.letter{flex:0 0 28px;height:28px;border-radius:8px;background:#edf1f6;display:grid;place-items:center;font-weight:800}.opt.correct{border-color:var(--green);background:#edf8f1}.opt.wrong{border-color:var(--red);background:#fff1f1}.opt:disabled{cursor:default;color:var(--ink)}
+.feedback{border-radius:12px;padding:13px;margin-top:12px;display:none}.feedback.good{display:block;background:#edf8f1;color:#12683c}.feedback.bad{display:block;background:#fff1f1;color:#a62d35}
+.hide{display:none!important}.ltr{direction:ltr;text-align:left}.muted{color:var(--muted)}.result{text-align:center}.result strong{font-size:38px;display:block}.tiny{font-size:12px;color:var(--muted)}
+.timer-pill{background:#fff4d6;color:#715300;border:1px solid #ead28b;border-radius:999px;padding:5px 10px;font-weight:800;white-space:nowrap}.academic-hint{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:520px){h1{font-size:22px}.panel{padding:16px}.question{font-size:19px}.stats{gap:6px}.stat{padding:9px 4px}}
+
+.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.navgrid button{background:#e9eef5;color:var(--navy);border:1px solid #d8e0ea}
+.bookrow,.qa-row{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}
+.qa-q{font-weight:750;direction:ltr;text-align:left;line-height:1.55}.qa-options{direction:ltr;text-align:left;margin:8px 0}.qa-answer{background:#edf8f1;color:#12683c;border-radius:9px;padding:9px;margin-top:8px}
+.smallbtn{padding:8px 11px;font-size:13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:520px){.navgrid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">50,000 MULTIPLE-CHOICE QUESTIONS</div><h1>اختبارات اللغة الإنجليزية واللسانيات</h1><p>اختبر نفسك بأسئلة عشوائية من ملفك الأصلي</p></div></header>
+<main>
+<div class="navgrid" aria-label="القائمة الرئيسية">
+<button type="button" onclick="show('home')">🏠 الاختبارات</button>
+<button type="button" onclick="openAllQuestions()">📚 جميع الأسئلة والأجوبة</button>
+<button type="button" onclick="openNotesLibrary()">📝 دفتر الترجمة والشرح</button>
+<button type="button" onclick="openBooks()">📖 مكتبة الكتب</button>
+<button type="button" onclick="show('manage');drawMine()">✏️ إدارة أسئلتي</button>
+</div>
+<section id="home" class="panel">
+ <div class="stats"><div class="stat"><b>50,000</b><small>سؤال متاح</small></div><div class="stat"><b>7</b><small>مراجع / أقسام</small></div><div class="stat"><b id="best">—</b><small>أفضل نتيجة</small></div></div>
+ <label for="section">اختر القسم</label><select id="section">
+ <option value="all">كل الأقسام — أسئلة متنوعة</option>
+ <option value="1">Better English Pronunciation (1–7,143)</option>
+ <option value="2">English Grammar in Use (7,144–14,286)</option>
+ <option value="3">An Introduction to English Grammar (14,287–21,429)</option>
+ <option value="4">Phonetics and Phonology (21,430–28,572)</option>
+ <option value="5">Linguistics (28,573–35,715)</option>
+ <option value="6">University Grammar of the English Language (35,716–42,858)</option>
+ <option value="7">The Study of Language (42,859–50,000)</option></select>
+ <label for="amount">عدد الأسئلة في الاختبار</label><select id="amount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select>
+ <label for="mode">طريقة عرض الإجابة</label><select id="mode"><option value="instant">إظهار صحة الإجابة مباشرة</option><option value="end">إظهار النتيجة في نهاية الاختبار</option></select>
+ <label for="duration">مدة الامتحان</label><select id="duration"><option value="0">بدون توقيت</option><option value="30">30 دقيقة</option><option value="60" selected>60 دقيقة</option><option value="90">90 دقيقة</option><option value="120">120 دقيقة</option></select>
+ <div class="actions"><button class="primary full" id="start">ابدأ اختباراً عشوائياً</button><button class="gold full" id="manageBtn">إضافة وإدارة أسئلتي</button></div>
+ <p class="tiny">تتغير الأسئلة وترتيبها في كل اختبار، ولا يتكرر السؤال داخل الاختبار الواحد.</p>
+</section>
+<section id="manage" class="panel hide">
+ <h2>إضافة سؤال جديد</h2>
+ <p class="tiny">أضف سؤالاً مع أربعة اختيارات، وحدد الإجابة الصحيحة، ويمكنك إضافة ترجمة أكاديمية وشرح لسبب صحة الإجابة. تُحفظ أسئلتك على هذا الجهاز.</p>
+ <label for="mySection">القسم</label><select id="mySection">
+ <option value="1">Better English Pronunciation</option><option value="2">English Grammar in Use</option><option value="3">An Introduction to English Grammar</option><option value="4">Phonetics and Phonology</option><option value="5">Linguistics</option><option value="6">University Grammar (Quirk)</option><option value="7">The Study of Language (Yule)</option><option value="custom">أسئلتي الخاصة</option></select>
+ <label for="myQuestion">نص السؤال</label><input id="myQuestion" placeholder="اكتب السؤال هنا">
+ <label>الاختيارات الأربعة</label>
+ <input id="myA" placeholder="A — الاختيار الأول"><input id="myB" placeholder="B — الاختيار الثاني"><input id="myC" placeholder="C — الاختيار الثالث"><input id="myD" placeholder="D — الاختيار الرابع">
+ <label for="myTranslation">ترجمة السؤال بالعربية (اختياري)</label><textarea id="myTranslation" rows="2" placeholder="اكتب ترجمة السؤال هنا..."></textarea>
+ <label for="myExplanation">شرح الإجابة: لماذا هذا الاختيار هو الصحيح؟ (اختياري)</label><textarea id="myExplanation" rows="3" placeholder="اكتب شرحاً مبسطاً يوضح سبب صحة الإجابة..."></textarea>
+ <label for="myAnswer">الإجابة الصحيحة</label><select id="myAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+ <div class="actions"><button class="primary" id="saveQuestion">حفظ السؤال</button><button class="secondary" id="backHome">العودة للرئيسية</button></div>
+ <p id="saveMsg" class="tiny"></p><hr>
+ <h3>أسئلتي المحفوظة <span id="myCount">0</span></h3><div id="myList"></div>
+</section>
+<section id="allQuestions" class="panel hide">
+ <h2>جميع الأسئلة والأجوبة</h2>
+ <p class="tiny">تصفح الأسئلة الأصلية مرتبة حسب الأقسام، مع الاختيارات والإجابة الصحيحة. هذا القسم للمراجعة وليس امتحاناً.</p>
+ <label for="qaSection">اختر القسم</label><select id="qaSection">
+ <option value="all">جميع الأقسام</option><option value="1">Better English Pronunciation</option><option value="2">English Grammar in Use</option><option value="3">An Introduction to English Grammar</option><option value="4">Phonetics and Phonology</option><option value="5">Linguistics</option><option value="6">University Grammar of the English Language</option><option value="7">The Study of Language</option><option value="custom">أسئلتي الخاصة</option></select>
+ <label for="qaSearch">ابحث في الأسئلة</label><input id="qaSearch" placeholder="اكتب كلمة أو جزءاً من السؤال...">
+ <div class="toolbar"><button class="secondary smallbtn" id="qaPrev">السابق</button><button class="secondary smallbtn" id="qaNext">التالي</button><span id="qaPageInfo" class="tiny" style="align-self:center"></span></div>
+ <div id="qaList"></div><button class="secondary full" onclick="show('home')">العودة للرئيسية</button>
+</section>
+
+<section id="notesLibrary" class="panel hide">
+  <h2>دفتر الترجمة والشرح</h2>
+  <p class="tiny">أضف ترجمة السؤال وشرحه يدوياً في أي وقت، من دون الدخول إلى الاختبار. تُحفظ الملاحظات وتظهر أيضاً عند مراجعة السؤال أو أثناء الاختبار.</p>
+  <label for="notesSection">القسم</label>
+  <select id="notesSection">
+    <option value="all">جميع الأقسام</option>
+    <option value="1">Better English Pronunciation</option>
+    <option value="2">English Grammar in Use</option>
+    <option value="3">An Introduction to English Grammar</option>
+    <option value="4">Phonetics and Phonology</option>
+    <option value="5">Linguistics</option>
+    <option value="6">University Grammar of the English Language</option>
+    <option value="7">The Study of Language</option>
+    <option value="custom">أسئلتي الخاصة</option>
+  </select>
+  <label for="notesSearch">ابحث عن السؤال</label>
+  <input id="notesSearch" placeholder="اكتب كلمة من السؤال للعثور عليه...">
+  <p id="notesResultsInfo" class="tiny">اكتب كلمة للبحث عن سؤال، أو اختر قسماً.</p>
+  <div id="notesQuestionList"></div>
+  <div class="toolbar">
+    <button class="secondary smallbtn" id="notesPrev">السابق</button>
+    <span id="notesPageInfo" class="tiny" style="align-self:center"></span>
+    <button class="secondary smallbtn" id="notesNext">التالي</button>
+  </div>
+  <div id="notesEditor" class="panel hide" style="margin-top:14px">
+    <h3>إضافة الترجمة والشرح يدوياً</h3>
+    <p id="notesSelectedQuestion" class="qa-q"></p>
+    <p id="notesSelectedAnswer" class="qa-answer"></p>
+    <label for="libraryTranslation">الترجمة الأكاديمية للسؤال</label>
+    <textarea id="libraryTranslation" rows="3" placeholder="اكتب ترجمة السؤال هنا..."></textarea>
+    <label for="libraryExplanation">الشرح والتوضيح</label>
+    <textarea id="libraryExplanation" rows="5" placeholder="اكتب شرحاً مفصلاً، ووضح سبب صحة الإجابة..."></textarea>
+    <div class="actions">
+      <button class="primary" id="saveLibraryNote">حفظ الترجمة والشرح</button>
+      <button class="secondary" id="cancelLibraryNote">إلغاء</button>
+    </div>
+    <p id="libraryNoteMessage" class="tiny"></p>
+  </div>
+  <button class="secondary full" onclick="show('home')">العودة للرئيسية</button>
+</section>
+
+<section id="books" class="panel hide">
+ <h2>مكتبة الكتب الدراسية</h2><p class="tiny">أضف كتب المادة بصيغة PDF. تُحفظ الملفات محلياً في هذا المتصفح على هذا الجهاز فقط.</p>
+ <label for="bookTitle">اسم الكتاب</label><input id="bookTitle" placeholder="اكتب اسم الكتاب أو الملزمة">
+ <label for="bookFile">اختر ملف PDF</label><input id="bookFile" type="file" accept="application/pdf,.pdf">
+ <div class="actions"><button class="primary" id="addBook">إضافة الكتاب</button><button class="secondary" onclick="show('home')">العودة للرئيسية</button></div>
+ <p id="bookMsg" class="tiny"></p><h3>كتبي</h3><div id="bookList"></div>
+</section>
+<section id="quiz" class="panel hide">
+ <div class="qmeta"><span id="counter">السؤال 1</span><span id="score">الصحيح: 0</span><span id="timer" class="timer-pill">الوقت: --:--</span></div>
+ <div class="actions" style="margin-top:10px"><button id="academicBtn" class="gold full" type="button">عرض الترجمة والشرح المحفوظين</button></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="question" id="question"></div>
+ <div id="options"></div>
+ <div id="feedback" class="feedback"></div>
+ <div id="learningNote" class="panel hide" style="margin-top:12px;background:var(--soft)">
+ <div id="translationWrap"><b>الترجمة الأكاديمية للسؤال:</b><p id="questionTranslation"></p></div>
+ <div id="optionsTranslationWrap"><b>ترجمة الاختيارات:</b><ol id="questionOptionsTranslation"></ol></div>
+ <div id="correctAnswerWrap"><b>الإجابة الصحيحة:</b><p id="questionCorrectAnswer"></p></div>
+ <div id="explanationWrap"><b>لماذا هذه الإجابة صحيحة؟</b><p id="questionExplanation"></p></div>
+ <div id="conceptWrap"><b>شرح المصطلح العلمي:</b><p id="questionConcept"></p></div>
+ </div>
+ <div id="noteActions" class="hide" style="margin-top:12px">
+  <button id="editNoteBtn" class="secondary full">تعديل الملاحظة يدوياً (اختياري)</button>
+  <div id="noteEditor" class="panel hide" style="margin-top:10px">
+   <p class="academic-hint">أدخل الترجمة الأكاديمية وشرح الإجابة لهذا السؤال. تُحفظ ملاحظاتك على الجهاز نفسه وتظهر عند فتح السؤال مرة أخرى.</p>
+   <label for="quizTranslationInput">ترجمة السؤال بالعربية</label>
+   <textarea id="quizTranslationInput" rows="2" placeholder="اكتب ترجمة السؤال هنا..."></textarea>
+   <label for="quizExplanationInput">شرح الإجابة الصحيحة أو سبب خطأ الاختيارات الأخرى</label>
+   <textarea id="quizExplanationInput" rows="3" placeholder="اشرح لماذا الإجابة المحددة صحيحة، ويمكنك توضيح سبب خطأ الخيارات الأخرى..."></textarea>
+   <button id="saveQuizNote" class="primary full">حفظ الترجمة والشرح</button>
+   <p id="noteSaveMsg" class="tiny"></p>
+  </div>
+ </div>
+ <div class="actions"><button id="next" class="primary" disabled>السؤال التالي</button><button id="quit" class="secondary">إنهاء الاختبار</button></div>
+</section>
+<section id="finish" class="panel hide result">
+ <div class="eyebrow">نتيجة الاختبار</div><h2>أحسنت! انتهى الاختبار</h2><strong id="percent">0%</strong>
+ <p id="summary" class="muted"></p><div class="stats"><div class="stat"><b id="right">0</b><small>إجابات صحيحة</small></div><div class="stat"><b id="wrong">0</b><small>إجابات خاطئة</small></div><div class="stat"><b id="total">0</b><small>مجموع الأسئلة</small></div></div>
+ <div class="actions"><button class="primary full" id="again">اختبار جديد بأسئلة عشوائية</button><button class="secondary full" id="homebtn">العودة للرئيسية</button></div>
+</section>
+</main>
+<script>
+const QUESTIONS=[{"n":1,"q":"In IPA notation, what does phoneme stand for?","options":["smallest unit of sound","phonetic (narrow)","[n̩]","organises consonants"],"answer":0,"page":6},{"n":2,"q":"Linking /r/ occurs when...","options":["a word ending in 'r' is followed by a vowel-initial word","before consonants","before pauses","in isolation"],"answer":0,"page":6},{"n":3,"q":"The words 'boy' and 'buy' differ only in the phoneme:","options":["/tʃ/","/ɔɪ/","∅","/æ/"],"answer":1,"page":6},{"n":4,"q":"In English, the fall-rise tone is associated with which meaning?","options":["implication or contrast","strong agreement","interrogation","disbelief only"],"answer":0,"page":6},{"n":5,"q":"The word 'transport' belongs to which word class?","options":["conjunction","verb","preposition","noun"],"answer":1,"page":6},{"n":6,"q":"The word 'biological' belongs to which word class?","options":["preposition","conjunction","noun","adjective"],"answer":3,"page":6},{"n":7,"q":"The word 'memorize' belongs to which word class?","options":["preposition","verb","conjunction","adjective"],"answer":1,"page":6},{"n":8,"q":"What sentence type corresponds to the context: 'More items to follow'?","options":["fall-rise","listing (non-final)","tag question (uncertain)","exclamation"],"answer":1,"page":6},{"n":9,"q":"In the utterance 'I'm so sorry.', what intonation is expected?","options":["(n/a-0)","(n/a-4)","rising tone","fall-rise tone"],"answer":3,"page":6},{"n":10,"q":"How many consonant phonemes are there in RP English? (asked in context of /ʒ/)","options":["18","20","24","26"],"answer":2,"page":6},{"n":11,"q":"When is the strong form of a function word used?","options":["when it receives emphasis or is sentence-final","always","only in formal speech","only in writing"],"answer":0,"page":6},{"n":12,"q":"Cardinal vowels were devised by which phonetician?","options":["Daniel Jones","Peter Ladefoged","John Wells","David Crystal"],"answer":0,"page":6},{"n":13,"q":"Which syllable in a two-syllable noun is usually stressed?","options":["first","second","either","last"],"answer":0,"page":6},{"n":14,"q":"The word 'hard' contains which vowel phoneme?","options":["/eə/","/ʌ/","/aʊ/","/ɑː/"],"answer":3,"page":6},{"n":15,"q":"Which syllable is stressed in 'government' when spoken in isolation?","options":["fourth","third","second","first"],"answer":3,"page":6},{"n":16,"q":"What is complementary distribution?","options":["when two allophones never occur in the same phonetic environment","when two phonemes are identical","when allophones occur in the same environment","when stress varies"],"answer":0,"page":6},{"n":17,"q":"The consonant /ʃ/ appears in the word 'fish'. What is its place of articulation?","options":["palato-alveolar","bilabial","glottal","post-alveolar"],"answer":0,"page":6},{"n":18,"q":"What is 'intrusive r' in connected speech?","options":["insertion of /r/ between two vowels","deletion of /r/","voicing of /r/","silent /r/"],"answer":0,"page":6},{"n":19,"q":"'back' and 'bag' form a minimal pair. What phoneme distinguishes them?","options":["/k/ vs /θ/","/k/ vs /eə/","/k/ vs /aɪ/","/k/ vs /ɡ/"],"answer":3,"page":6},{"n":20,"q":"The consonant /p/ appears in the word 'top'. What is its place of articulation?","options":["palatal","bilabial","velar","palato-alveolar"],"answer":1,"page":6},{"n":21,"q":"'bit' and 'bat' form a minimal pair. What phoneme distinguishes them?","options":["/ɪ/ vs ∅","/ɪ/ vs /ð/","/ɪ/ vs /f/","/ɪ/ vs /æ/"],"answer":3,"page":7},{"n":22,"q":"'jot' and 'shot' form a minimal pair. What phoneme distinguishes them?","options":["/dʒ/ vs /m/","/dʒ/ vs /v/","/dʒ/ vs /ʃ/","/dʒ/ vs /e/"],"answer":2,"page":7},{"n":23,"q":"The consonant /l/ appears in the word 'melt'. What is its place of articulation?","options":["palatal","alveolar","labiodental","velar"],"answer":1,"page":7},{"n":24,"q":"Is the consonant /m/ voiced or voiceless?","options":["both","varies by position","voiced","voiceless"],"answer":2,"page":7},{"n":25,"q":"What is the strong form pronunciation of 'does'?","options":["/dʌz/","/hæv/","/mʌst/","/ðiː/"],"answer":0,"page":7},{"n":26,"q":"Which syllable in a two-syllable noun is usually stressed?","options":["first","second","either","last"],"answer":0,"page":7},{"n":27,"q":"An allophone is best defined as...","options":["a phonetic variant of a phoneme that does not change meaning","a completely different phoneme","a synonym","a vowel variant only"],"answer":0,"page":7},{"n":28,"q":"Which linguist wrote a major study of English intonation patterns?","options":["J.D. O'Connor and G.F. Arnold","Noam Chomsky","David Crystal","Benjamin Lee Whorf"],"answer":0,"page":7},{"n":29,"q":"What is the lip position when producing /eə/?","options":["spread-to-neutral","spread","rounded","neutral"],"answer":0,"page":7},{"n":30,"q":"What is palatalization?","options":["alveolar consonants becoming palato-alveolar before /j/","nasal consonants changing place","vow
